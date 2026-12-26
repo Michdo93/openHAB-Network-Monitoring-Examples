@@ -1,0 +1,19 @@
+# Von Hand geschrieben, Format wie ansible/export_hosts.yml
+version: 1
+hosts:
+  - name: labor-pc
+    address: 192.168.50.60
+    port: 22
+    os: linux
+    ssh_user: ohpower
+    mac: "02:50:00:00:00:60"
+    poweroff: sudo -n /usr/bin/systemctl poweroff
+    reboot: sudo -n /usr/bin/systemctl reboot
+  - name: nas
+    address: 192.168.50.10
+    port: 22
+    os: linux
+    ssh_user: ohpower
+    mac: "02:50:00:00:00:10"
+    poweroff: sudo -n /usr/bin/systemctl poweroff
+    reboot: sudo -n /usr/bin/systemctl reboot

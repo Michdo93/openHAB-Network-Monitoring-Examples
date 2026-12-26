@@ -1,0 +1,6 @@
+Switch      K04_NAS_Online     "NAS [%s]"                <network> { channel="network:pingdevice:k04_nas:online" }
+Number:Time K04_NAS_Latenz     "NAS Latenz [%.2f ms]"    <time>    { channel="network:pingdevice:k04_nas:latency", unit="ms" }
+DateTime    K04_NAS_Gesehen    "Zuletzt [%1$tH:%1$tM:%1$tS]" <time> { channel="network:pingdevice:k04_nas:lastseen" }
+Switch      K04_SMB_Online     "Dateifreigabe [%s]"      <network> { channel="network:servicedevice:k04_smb:online" }
+Switch      K04_Health_Online  "Server gesund [%s]"      <network> { channel="network:httpdevice:k04_health:online" }
+Number      K04_Health_Status  "HTTP-Status [%d]"        <network> { channel="network:httpdevice:k04_health:httpStatus" }

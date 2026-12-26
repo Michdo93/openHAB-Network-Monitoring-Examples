@@ -1,0 +1,10 @@
+// Smartphone: ARP-Ping zuerst, weil das WLAN-Modul Pings im Schlaf oft ignoriert
+Thing network:pingdevice:k05_handy "Handy" @ "Labor" [
+    hostname="192.168.50.50",
+    macAddress="02:50:00:00:00:50",
+    refreshInterval=15000,
+    retry=3,
+    timeout=3000,
+    useArpPing=true,
+    useIOSWakeUp=true
+]

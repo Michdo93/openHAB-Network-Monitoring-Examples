@@ -1,0 +1,57 @@
+// Erzeugt von openhab-netmon – Änderungen in netmon.yaml vornehmen und neu erzeugen.
+
+// ---- Router (192.168.50.1)
+Thing network:pingdevice:router "Router" @ "Netzwerk" [ hostname="192.168.50.1", macAddress="02:50:00:00:00:01", refreshInterval=15000, useArpPing=false, useIOSWakeUp=false ]
+Thing network:httpdevice:router_web "Router – Weboberfläche" @ "Netzwerk" [ url="http://192.168.50.1/", refreshInterval=15000 ]
+Thing snmp:target:router "Router – SNMP" @ "Netzwerk" [ hostname="192.168.50.1", port=161, protocol="v2c", community="public", refresh=15 ] {
+    Channels:
+        Type string : sysName [ oid=".1.3.6.1.2.1.1.5.0", mode="READ" ]
+        Type number : sysUpTime [ oid=".1.3.6.1.2.1.1.3.0", mode="READ" ]
+        Type switch : lan_link [ oid=".1.3.6.1.2.1.2.2.1.8.2", mode="READ", datatype="INT32", onvalue="1", offvalue="2" ]
+        Type number : lan_in [ oid=".1.3.6.1.2.1.31.1.1.1.6.2", mode="READ" ]
+        Type number : lan_out [ oid=".1.3.6.1.2.1.31.1.1.1.10.2", mode="READ" ]
+        Type number : lan_errors [ oid=".1.3.6.1.2.1.2.2.1.14.2", mode="READ" ]
+        Type switch : wan_link [ oid=".1.3.6.1.2.1.2.2.1.8.3", mode="READ", datatype="INT32", onvalue="1", offvalue="2" ]
+        Type number : wan_in [ oid=".1.3.6.1.2.1.31.1.1.1.6.3", mode="READ" ]
+        Type number : wan_out [ oid=".1.3.6.1.2.1.31.1.1.1.10.3", mode="READ" ]
+        Type number : wan_errors [ oid=".1.3.6.1.2.1.2.2.1.14.3", mode="READ" ]
+}
+
+// ---- NAS (192.168.50.10)
+Thing network:pingdevice:nas "NAS" @ "Netzwerk" [ hostname="192.168.50.10", macAddress="02:50:00:00:00:10", refreshInterval=15000, useArpPing=false, useIOSWakeUp=false ]
+Thing network:servicedevice:nas_smb "NAS – Dateifreigabe" @ "Netzwerk" [ hostname="192.168.50.10", port=445, refreshInterval=15000 ]
+Thing network:httpdevice:nas_web "NAS – Weboberfläche" @ "Netzwerk" [ url="http://192.168.50.10:5000/", refreshInterval=15000 ]
+Thing snmp:target3:nas "NAS – SNMP" @ "Netzwerk" [ hostname="192.168.50.10", port=161, user="openhab", securityModel="AUTH_PRIV", authProtocol="SHA", authPassphrase="labor-auth-123", privProtocol="AES128", privPassphrase="labor-priv-123", refresh=15 ] {
+    Channels:
+        Type string : sysName [ oid=".1.3.6.1.2.1.1.5.0", mode="READ" ]
+        Type number : sysUpTime [ oid=".1.3.6.1.2.1.1.3.0", mode="READ" ]
+        Type number : load5 [ oid=".1.3.6.1.4.1.2021.10.1.5.2", mode="READ" ]
+        Type number : memTotal [ oid=".1.3.6.1.4.1.2021.4.5.0", mode="READ", unit="kiB" ]
+        Type number : memFree [ oid=".1.3.6.1.4.1.2021.4.6.0", mode="READ", unit="kiB" ]
+}
+
+// ---- Drucker (192.168.50.20)
+Thing network:pingdevice:drucker "Drucker" @ "Netzwerk" [ hostname="192.168.50.20", refreshInterval=15000, useArpPing=false, useIOSWakeUp=false ]
+Thing network:servicedevice:drucker_raw "Drucker – Druckdienst" @ "Netzwerk" [ hostname="192.168.50.20", port=9100, refreshInterval=15000 ]
+
+// ---- Server (192.168.50.30)
+Thing network:pingdevice:server "Server" @ "Netzwerk" [ hostname="192.168.50.30", refreshInterval=15000, useArpPing=false, useIOSWakeUp=false ]
+Thing network:servicedevice:server_ssh "Server – SSH" @ "Netzwerk" [ hostname="192.168.50.30", port=22, refreshInterval=15000 ]
+Thing network:servicedevice:server_mqtt "Server – MQTT" @ "Netzwerk" [ hostname="192.168.50.30", port=1883, refreshInterval=15000 ]
+Thing network:httpdevice:server_health "Server – Health-Check" @ "Netzwerk" [ url="http://192.168.50.30:8080/health", refreshInterval=15000 ]
+Thing exec:command:tls_server_https "Server – Zertifikat HTTPS" @ "Netzwerk" [ command="/usr/local/bin/ohnetmon probe tls 192.168.50.30 --port 8443 --name server.labor", interval=21600, timeout=15, autorun=false ]
+
+// ---- Kamera (192.168.50.40)
+Thing network:pingdevice:kamera "Kamera" @ "Netzwerk" [ hostname="192.168.50.40", refreshInterval=15000, useArpPing=false, useIOSWakeUp=false ]
+Thing network:servicedevice:kamera_rtsp "Kamera – Videostream" @ "Netzwerk" [ hostname="192.168.50.40", port=554, refreshInterval=15000 ]
+Thing exec:command:quality_kamera "Kamera – Leitungsqualität" @ "Netzwerk" [ command="/usr/local/bin/ohnetmon probe ping 192.168.50.40 --count 20", interval=60, timeout=35, autorun=false ]
+
+// ---- Handy (192.168.50.50)
+Thing network:pingdevice:handy "Handy" @ "Netzwerk" [ hostname="192.168.50.50", macAddress="02:50:00:00:00:50", refreshInterval=15000, useArpPing=true ]
+
+// ---- Labor-PC (192.168.50.60)
+Thing network:pingdevice:pc "Labor-PC" @ "Netzwerk" [ hostname="192.168.50.60", macAddress="02:50:00:00:00:60", refreshInterval=15000, useArpPing=false, useIOSWakeUp=false ]
+
+Thing network:speedtest:internet "Internet – Speedtest" @ "Netzwerk" [ url="http://203.0.113.10/", fileName="10M.iso", uploadSize=1000000, refreshInterval=10, initialDelay=2 ]
+
+Thing systeminfo:computer:openhab "openHAB-Rechner" @ "Netzwerk" [ interval_high=30, interval_medium=60 ]

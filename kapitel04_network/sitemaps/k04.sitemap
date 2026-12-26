@@ -1,0 +1,12 @@
+sitemap k04 label="Kapitel 4" {
+    Frame label="NAS" {
+        Text item=K04_NAS_Online valuecolor=[ON="green", OFF="red"]
+        Text item=K04_NAS_Latenz
+        Text item=K04_NAS_Gesehen
+        Text item=K04_SMB_Online valuecolor=[ON="green", OFF="red"]
+    }
+    Frame label="Server" {
+        Text item=K04_Health_Online valuecolor=[ON="green", OFF="red"]
+        Text item=K04_Health_Status
+    }
+}

@@ -1,0 +1,8 @@
+Group  gK08Zaehler
+Number                   K08_WAN_InOctets   "Zähler ein [%d]"   (gK08Zaehler) { channel="snmp:target:k07_router:wanIn" }
+Number                   K08_WAN_OutOctets  "Zähler aus [%d]"   (gK08Zaehler) { channel="snmp:target:k07_router:wanOut" }
+Number:DataTransferRate  K08_WAN_In   "WAN ein [%.2f Mbit/s]" <returnpipe> { unit="Mbit/s" }
+Number:DataTransferRate  K08_WAN_Out  "WAN aus [%.2f Mbit/s]" <flowpipe>   { unit="Mbit/s" }
+Number                   K08_NAS_Last      "NAS Last [%d %%]"          <line> { channel="snmp:target3:k08_nas:last5" }
+Number:DataAmount        K08_NAS_Speicher  "NAS Speicher frei [%.0f MiB]" <line> { channel="snmp:target3:k08_nas:speicher", unit="MiB" }
+Switch                   K08_WAN_Trap      "WAN laut Trap [%s]"        <network> { channel="snmp:target:k08_traps:wanTrap" }

@@ -1,0 +1,80 @@
+// Erzeugt von openhab-netmon – Änderungen in netmon.yaml vornehmen und neu erzeugen.
+sitemap netmon label="Netzwerk" {
+    Frame label="Übersicht" {
+        Text item=NM_gCritical valuecolor=[ON="green", OFF="red"]
+        Text item=NM_gOnline
+        Text item=NM_gServices
+        Text item=NM_gLatency
+        Text item=NM_Problems valuecolor=[>0="red", 0="green"]
+        Text item=NM_Message
+        Text item=NM_MessageTime
+    }
+    Frame label="Geräte" {
+        Text item=NM_router_Online label="Router [%s]" valuecolor=[ON="green", OFF="red"] {
+            Text item=NM_router_Latency
+            Text item=NM_router_LastSeen
+            Text item=NM_router_web_Online valuecolor=[ON="green", OFF="red"]
+            Text item=NM_router_lan_Link valuecolor=[ON="green", OFF="red"]
+            Text item=NM_router_lan_In
+            Text item=NM_router_lan_Out
+            Text item=NM_router_wan_Link valuecolor=[ON="green", OFF="red"]
+            Text item=NM_router_wan_In
+            Text item=NM_router_wan_Out
+            Chart item=NM_router_Latency period=D refresh=60000 service="rrd4j"
+        }
+        Text item=NM_nas_Online label="NAS [%s]" valuecolor=[ON="green", OFF="red"] {
+            Text item=NM_nas_Latency
+            Text item=NM_nas_LastSeen
+            Text item=NM_nas_smb_Online valuecolor=[ON="green", OFF="red"]
+            Text item=NM_nas_web_Online valuecolor=[ON="green", OFF="red"]
+            Text item=NM_nas_Load5
+            Text item=NM_nas_MemFree
+            Chart item=NM_nas_Latency period=D refresh=60000 service="rrd4j"
+        }
+        Text item=NM_drucker_Online label="Drucker [%s]" valuecolor=[ON="green", OFF="red"] {
+            Text item=NM_drucker_Latency
+            Text item=NM_drucker_LastSeen
+            Text item=NM_drucker_raw_Online valuecolor=[ON="green", OFF="red"]
+            Chart item=NM_drucker_Latency period=D refresh=60000 service="rrd4j"
+        }
+        Text item=NM_server_Online label="Server [%s]" valuecolor=[ON="green", OFF="red"] {
+            Text item=NM_server_Latency
+            Text item=NM_server_LastSeen
+            Text item=NM_server_ssh_Online valuecolor=[ON="green", OFF="red"]
+            Text item=NM_server_mqtt_Online valuecolor=[ON="green", OFF="red"]
+            Text item=NM_server_health_Online valuecolor=[ON="green", OFF="red"]
+            Text item=NM_server_https_CertDays valuecolor=[<14="red", <30="orange"]
+            Chart item=NM_server_Latency period=D refresh=60000 service="rrd4j"
+        }
+        Text item=NM_kamera_Online label="Kamera [%s]" valuecolor=[ON="green", OFF="red"] {
+            Text item=NM_kamera_Latency
+            Text item=NM_kamera_LastSeen
+            Text item=NM_kamera_rtsp_Online valuecolor=[ON="green", OFF="red"]
+            Text item=NM_kamera_Loss valuecolor=[>=5="red", >=1="orange"]
+            Text item=NM_kamera_Jitter
+            Text item=NM_kamera_P95
+            Chart item=NM_kamera_Latency period=D refresh=60000 service="rrd4j"
+        }
+        Text item=NM_handy_Online label="Handy [%s]" valuecolor=[ON="green", OFF="red"] {
+            Text item=NM_handy_Latency
+            Text item=NM_handy_LastSeen
+            Chart item=NM_handy_Latency period=D refresh=60000 service="rrd4j"
+        }
+        Text item=NM_pc_Online label="Labor-PC [%s]" valuecolor=[ON="green", OFF="red"] {
+            Text item=NM_pc_Latency
+            Text item=NM_pc_LastSeen
+            Chart item=NM_pc_Latency period=D refresh=60000 service="rrd4j"
+        }
+    }
+    Frame label="Internet" {
+        Text item=NM_Internet_Down
+        Text item=NM_Internet_Up
+        Text item=NM_Internet_TestEnd
+    }
+    Frame label="openHAB-Rechner" {
+        Text item=NM_openHAB_CPU
+        Text item=NM_openHAB_Memory
+        Text item=NM_openHAB_Heap valuecolor=[>=90="red", >=75="orange"]
+        Text item=NM_openHAB_Uptime
+    }
+}

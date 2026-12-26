@@ -1,0 +1,13 @@
+rule "Statuslampe"
+when
+    Item NM_Problems changed or
+    Item NM_gCritical changed
+then
+    if (NM_gCritical.state == OFF) {
+        Statuslampe.sendCommand("0,100,60")       // rot
+    } else if (NM_Problems.state > 0) {
+        Statuslampe.sendCommand("40,100,40")      // orange
+    } else {
+        Statuslampe.sendCommand("120,100,10")     // schwach grün
+    }
+end

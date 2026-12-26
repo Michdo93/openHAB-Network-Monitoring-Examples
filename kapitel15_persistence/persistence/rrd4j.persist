@@ -1,0 +1,9 @@
+Strategies {
+    everyMinute : "0 * * * * ?"
+}
+
+Items {
+    // Der Stern steht für alle Mitglieder der Gruppe
+    NM_gHistory* : strategy = everyChange, everyMinute, restoreOnStartup
+    NM_gOnline, NM_gServices, NM_gLatency : strategy = everyChange, everyMinute
+}

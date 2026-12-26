@@ -1,0 +1,5 @@
+String  K07_Router_Name    "Name [%s]"                <text>    { channel="snmp:target:k07_router:name" }
+Number  K07_Router_Uptime  "Laufzeit [%d Hundertstel]" <time>   { channel="snmp:target:k07_router:uptime" }
+Switch  K07_WAN_Link       "WAN-Link [%s]"            <network> { channel="snmp:target:k07_router:wan" }
+Number  K07_WAN_InOctets   "WAN empfangen [%d Byte]"  <none>    { channel="snmp:target:k07_router:wanIn" }
+Number  K07_WAN_OutOctets  "WAN gesendet [%d Byte]"   <none>    { channel="snmp:target:k07_router:wanOut" }

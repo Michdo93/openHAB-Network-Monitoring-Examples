@@ -1,0 +1,22 @@
+import java.util.Map
+import java.time.Duration
+
+val Map<String, Long> stand = newHashMap
+val Map<String, ZonedDateTime> zeit = newHashMap
+
+rule "Datenrate aus Zählern"
+when
+    Member of gK08Zaehler received update
+then
+    if (!(newState instanceof Number)) return;
+    val name = triggeringItemName
+    val jetzt = now
+    val neu = (newState as Number).longValue
+    val alt = stand.put(name, neu)
+    val vorher = zeit.put(name, jetzt)
+    if (alt === null || neu < alt) return;    // erster Wert oder Neustart des Geräts
+    val millis = Duration.between(vorher, jetzt).toMillis
+    if (millis < 1000) return;
+    // Byte -> Bit (mal 8), Millisekunden -> Sekunden (mal 1000)
+    postUpdate(name.replace("Octets", ""), ((neu - alt) * 8000 / millis) + " bit/s")
+end

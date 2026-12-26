@@ -1,0 +1,3 @@
+Switch   K05_Handy_Online   "Handy im Netz [%s]"   <network>  { channel="network:pingdevice:k05_handy:online" }
+DateTime K05_Handy_Gesehen  "Handy zuletzt [%1$tH:%1$tM]" <time> { channel="network:pingdevice:k05_handy:lastseen" }
+Switch   K05_Anwesend       "Jemand zu Hause [%s]" <presence>

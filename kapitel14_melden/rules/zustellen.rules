@@ -1,0 +1,6 @@
+rule "Netzwerkmeldung zustellen"
+when
+    Item NM_Message received update
+then
+    sendBroadcastNotification(newState.toString)
+end

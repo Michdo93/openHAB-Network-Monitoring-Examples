@@ -1,0 +1,7 @@
+Group  gK09  "openHAB-Rechner" <computer>
+Number:Dimensionless  K09_CPU      "CPU-Last [%.1f %%]"        <line> (gK09) { channel="systeminfo:computer:k09:cpu#load", unit="%" }
+Number:Dimensionless  K09_RAM      "Speicher belegt [%.1f %%]" <line> (gK09) { channel="systeminfo:computer:k09:memory#usedPercent", unit="%" }
+Number:Dimensionless  K09_Heap     "Java-Heap [%.1f %%]"       <line> (gK09) { channel="systeminfo:computer:k09:memory#usedHeapPercent", unit="%" }
+Number:Dimensionless  K09_Platte   "Datenträger [%.1f %%]"     <line> (gK09) { channel="systeminfo:computer:k09:storage#usedPercent", unit="%" }
+Number:DataAmount     K09_Empfangen "Netzwerk ein [%.1f MiB]"  <line> (gK09) { channel="systeminfo:computer:k09:network#dataReceived", unit="MiB" }
+Number:Time           K09_Laufzeit "Laufzeit [%.1f h]"         <time> (gK09) { channel="systeminfo:computer:k09:cpu#uptime", unit="h" }

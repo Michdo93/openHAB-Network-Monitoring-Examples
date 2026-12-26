@@ -1,0 +1,8 @@
+Thing exec:command:k10_ping "Kamera – Leitungsqualität" @ "Labor" [
+    command="/usr/local/bin/ohnetmon probe ping 192.168.50.40 --count 20",
+    interval=60, timeout=35
+]
+Thing exec:command:k10_tls "Server – Zertifikat" @ "Labor" [
+    command="/usr/local/bin/ohnetmon probe tls 192.168.50.30 --port 8443",
+    interval=21600, timeout=15
+]

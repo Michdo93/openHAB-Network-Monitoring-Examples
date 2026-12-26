@@ -1,0 +1,24 @@
+import java.time.Duration
+
+rule "PC wecken oder herunterfahren"
+when
+    Item K11_PC_Power received command
+then
+    if (receivedCommand == ON) {
+        getActions("network", "network:pingdevice:k11_pc").sendWakeOnLanPacketViaMac()
+        logInfo("k11", "Magic Packet gesendet")
+    } else {
+        val antwort = executeCommandLine(Duration.ofSeconds(10), "ssh", "-T",
+            "-i", "/run/netmon-labor/openhab-schluessel",
+            "-o", "UserKnownHostsFile=/run/netmon-labor/known_hosts",
+            "-o", "BatchMode=yes", "root@192.168.50.60")
+        logInfo("k11", "Antwort: {}", antwort)
+    }
+end
+
+rule "PC-Schalter folgt der Wirklichkeit"
+when
+    Item K11_PC_Online changed
+then
+    K11_PC_Power.postUpdate(K11_PC_Online.state)
+end

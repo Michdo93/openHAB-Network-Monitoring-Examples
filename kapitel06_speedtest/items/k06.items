@@ -1,0 +1,6 @@
+Group  gInternet   "Internet" <network>
+Number:DataTransferRate  K06_Download  "Download [%.1f Mbit/s]" <returnpipe> (gInternet) { channel="network:speedtest:k06:rateDown", unit="Mbit/s" }
+Number:DataTransferRate  K06_Upload    "Upload [%.1f Mbit/s]"   <flowpipe>   (gInternet) { channel="network:speedtest:k06:rateUp", unit="Mbit/s" }
+Switch                   K06_Laeuft    "Test läuft [%s]"        <switch>     (gInternet) { channel="network:speedtest:k06:isRunning" }
+Number:Dimensionless     K06_Fortschritt "Fortschritt [%d %%]"  <line>       (gInternet) { channel="network:speedtest:k06:progress", unit="%" }
+DateTime                 K06_Ende      "Letzter Test [%1$tH:%1$tM]" <time>   (gInternet) { channel="network:speedtest:k06:testEnd" }

@@ -1,0 +1,86 @@
+// Erzeugt von openhab-netmon – Änderungen in netmon.yaml vornehmen und neu erzeugen.
+import java.util.Map
+import java.time.Duration
+
+// Item -> [Bezeichnung, Items, von denen es abhängt ...]
+val WATCH = newLinkedHashMap(
+    "NM_router_Online" -> newArrayList("Router"),
+    "NM_router_web_Online" -> newArrayList("Router – Weboberfläche", "NM_router_Online"),
+    "NM_router_lan_Link" -> newArrayList("Router – LAN", "NM_router_Online"),
+    "NM_router_wan_Link" -> newArrayList("Router – Internet", "NM_router_Online"),
+    "NM_nas_Online" -> newArrayList("NAS", "NM_router_Online"),
+    "NM_nas_smb_Online" -> newArrayList("NAS – Dateifreigabe", "NM_nas_Online", "NM_router_Online"),
+    "NM_nas_web_Online" -> newArrayList("NAS – Weboberfläche", "NM_nas_Online", "NM_router_Online"),
+    "NM_drucker_Online" -> newArrayList("Drucker"),
+    "NM_drucker_raw_Online" -> newArrayList("Drucker – Druckdienst", "NM_drucker_Online"),
+    "NM_server_Online" -> newArrayList("Server", "NM_router_Online"),
+    "NM_server_ssh_Online" -> newArrayList("Server – SSH", "NM_server_Online", "NM_router_Online"),
+    "NM_server_mqtt_Online" -> newArrayList("Server – MQTT", "NM_server_Online", "NM_router_Online"),
+    "NM_server_health_Online" -> newArrayList("Server – Health-Check", "NM_server_Online", "NM_router_Online"),
+    "NM_kamera_Online" -> newArrayList("Kamera"),
+    "NM_kamera_rtsp_Online" -> newArrayList("Kamera – Videostream", "NM_kamera_Online")
+)
+val long OFFLINE_AFTER = 45   // Sekunden
+val Map<String, ZonedDateTime> since = newHashMap        // nicht erreichbar seit
+val Map<String, ZonedDateTime> reported = newHashMap     // gemeldete Ausfälle
+val Map<String, Long> lastValue = newHashMap             // letzter Zählerstand
+val Map<String, ZonedDateTime> lastTime = newHashMap
+
+rule "netmon: Ausfälle melden"
+when
+    Time cron "0/15 * * * * ?"
+then
+    val jetzt = now
+    NM_gMonitored.members.forEach[ item |
+        val name = item.name
+        val state = item.state
+        val info = WATCH.get(name)
+        val label = info.get(0)
+        var String text = null
+        if (state == OFF) {
+            val pathUp = info.tail.forall[ up |
+                NM_gOnline.members.findFirst[ i | i.name == up ].state != OFF ]
+            // Solange der Weg zum Gerät gestört ist, läuft die Wartezeit nicht
+            if (!pathUp || !since.containsKey(name)) since.put(name, jetzt)
+            val seconds = Duration.between(since.get(name), jetzt).seconds
+            if (pathUp && seconds >= OFFLINE_AFTER && !reported.containsKey(name)) {
+                reported.put(name, since.get(name))
+                text = label + " ist nicht erreichbar"
+            }
+        } else if (state == ON) {
+            since.remove(name)
+            val gemeldet = reported.remove(name)
+            if (gemeldet !== null) {
+                text = label + " ist wieder erreichbar (Ausfall "
+                    + Duration.between(gemeldet, jetzt).toMinutes + " min)"
+            }
+        }
+        if (text !== null) {
+            logInfo("netmon", text)
+            NM_Message.postUpdate(text)
+            NM_MessageTime.postUpdate(new DateTimeType(jetzt))
+            // Hier eine Benachrichtigung ergänzen, z. B. per openHAB Cloud:
+            // sendBroadcastNotification(text)
+        }
+    ]
+    if (NM_Problems.state != new DecimalType(reported.size)) {
+        NM_Problems.postUpdate(reported.size)
+    }
+end
+
+rule "netmon: Datenrate aus SNMP-Zählern"
+when
+    Member of NM_gCounters received update
+then
+    if (!(newState instanceof Number)) return;
+    val name = triggeringItemName
+    val value = (newState as Number).longValue
+    val jetzt = now
+    val old = lastValue.put(name, value)
+    val oldTime = lastTime.put(name, jetzt)
+    if (old === null || value < old) return;    // erster Wert oder Gerät neu gestartet
+    val millis = Duration.between(oldTime, jetzt).toMillis
+    if (millis < 1000) return;
+    val bits = (value - old) * 8000 / millis
+    postUpdate(name.replace("Octets", ""), bits + " bit/s")
+end

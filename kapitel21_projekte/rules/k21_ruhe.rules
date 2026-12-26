@@ -1,0 +1,33 @@
+// Meldungen nur zustellen, wenn sie jemand gebrauchen kann.
+import java.util.List
+
+val int RUHE_AB = 22
+val int RUHE_BIS = 7
+val List<String> gesammelt = newArrayList
+
+rule "Meldungen filtern"
+when
+    Item K21_Eingang received update
+then
+    val text = newState.toString
+    if (K21_Wartung.state == ON) {
+        logInfo("k21", "Wartung, verworfen: {}", text)
+        return;
+    }
+    val stunde = now.getHour
+    if (stunde >= RUHE_AB || stunde < RUHE_BIS) {
+        gesammelt.add(text)
+        logInfo("k21", "Nachtruhe, gesammelt: {}", text)
+    } else {
+        K21_Zustellung.postUpdate(text)
+    }
+end
+
+rule "Sammelmeldung am Morgen"
+when
+    Time cron "0 0 7 * * ?"
+then
+    if (gesammelt.empty) return;
+    K21_Zustellung.postUpdate("In der Nacht: " + gesammelt.join("; "))
+    gesammelt.clear
+end

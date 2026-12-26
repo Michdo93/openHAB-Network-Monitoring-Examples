@@ -1,0 +1,8 @@
+rule "Datenträger fast voll"
+when
+    Item K09_Platte changed
+then
+    if (K09_Platte.state >= 85|% && previousState < 85|%) {
+        logWarn("k09", "Datenträger zu {} belegt", K09_Platte.state)
+    }
+end

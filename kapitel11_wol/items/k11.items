@@ -1,0 +1,2 @@
+Switch  K11_PC_Online  "PC erreichbar [%s]" <network> { channel="network:pingdevice:k11_pc:online" }
+Switch  K11_PC_Power   "PC ein/aus"         <switch>  { autoupdate="false" }

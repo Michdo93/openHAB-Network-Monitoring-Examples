@@ -1,0 +1,5 @@
+String                K10_Roh       "Rohausgabe [%s]"           <text>    { channel="exec:command:k10_ping:output" }
+Number:Dimensionless  K10_Verlust   "Paketverlust [%.1f %%]"    <network> { channel="exec:command:k10_ping:output"[ profile="transform:JSONPATH", function="$.loss" ], unit="%" }
+Number:Time           K10_Jitter    "Jitter [%.1f ms]"          <time>    { channel="exec:command:k10_ping:output"[ profile="transform:JSONPATH", function="$.jitter" ], unit="ms" }
+Number:Time           K10_P95       "Laufzeit P95 [%.1f ms]"    <time>    { channel="exec:command:k10_ping:output"[ profile="transform:JSONPATH", function="$.p95" ], unit="ms" }
+Number:Time           K10_Zertifikat "Zertifikat noch [%d Tage]" <lock>   { channel="exec:command:k10_tls:output"[ profile="transform:JSONPATH", function="$.days" ], unit="d" }

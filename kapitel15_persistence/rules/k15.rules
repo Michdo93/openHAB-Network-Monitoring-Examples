@@ -1,0 +1,13 @@
+rule "Router ungewöhnlich langsam"
+when
+    Time cron "0 0/5 * * * ?"
+then
+    val mittel = NM_router_Latency.averageSince(now.minusHours(24), "rrd4j")
+    val jetzt = NM_router_Latency.averageSince(now.minusMinutes(10), "rrd4j")
+    if (mittel === null || jetzt === null) return;
+    val m = (mittel as Number).doubleValue
+    val j = (jetzt as Number).doubleValue
+    if (j > 3 * m) {
+        logWarn("k15", "Router: {} statt üblicher {}", jetzt, mittel)
+    }
+end

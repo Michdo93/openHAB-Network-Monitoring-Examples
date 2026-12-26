@@ -1,0 +1,5 @@
+Thing network:pingdevice:k11_pc "Labor-PC" @ "Labor" [
+    hostname="192.168.50.60",
+    macAddress="02:50:00:00:00:60",
+    refreshInterval=10000
+]

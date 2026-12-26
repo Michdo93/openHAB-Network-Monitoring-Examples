@@ -1,0 +1,6 @@
+.env
+.ohnetmon.env
+__pycache__/
+.venv/
+out/
+bericht-*.md

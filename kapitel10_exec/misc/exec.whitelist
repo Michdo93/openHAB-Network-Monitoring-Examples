@@ -1,0 +1,2 @@
+/usr/local/bin/ohnetmon probe ping 192.168.50.40 --count 20
+/usr/local/bin/ohnetmon probe tls 192.168.50.30 --port 8443

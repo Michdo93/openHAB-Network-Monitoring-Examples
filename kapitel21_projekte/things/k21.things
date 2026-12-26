@@ -1,0 +1,6 @@
+// Ziel jenseits des Routers: beantwortet nur, wenn die Internetverbindung steht
+Thing network:pingdevice:k21_internet "Internet" @ "Labor" [
+    hostname="203.0.113.10", refreshInterval=10000, retry=2, timeout=2000 ]
+Thing exec:command:k21_fremde "Unbekannte Geräte" @ "Labor" [
+    command="/etc/openhab/scripts/fremde_geraete.py /etc/openhab/misc/bekannte_macs.txt",
+    interval=60, timeout=30 ]

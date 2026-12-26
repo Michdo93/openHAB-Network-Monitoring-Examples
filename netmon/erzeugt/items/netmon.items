@@ -1,0 +1,101 @@
+// Erzeugt von openhab-netmon – Änderungen in netmon.yaml vornehmen und neu erzeugen.
+
+Group NM_Network "Netzwerk" <network>
+Group:Switch:OR(ON,OFF) NM_gOnline "Geräte online [%d]" <network> (NM_Network)
+Group:Switch:OR(ON,OFF) NM_gServices "Dienste erreichbar [%d]" <network> (NM_Network)
+Group:Switch:AND(ON,OFF) NM_gCritical "Kritische Geräte erreichbar [%s]" <shield> (NM_Network)
+Group:Number:Time:MAX NM_gLatency "Höchste Latenz [%.1f ms]" <time> (NM_Network) { unit="ms" }
+Group NM_gMonitored "Überwacht (Meldung bei Ausfall)" (NM_Network)
+Group NM_gCounters "SNMP-Zähler" (NM_Network)
+Group NM_gHistory "Verlauf" (NM_Network)
+Number NM_Problems "Offene Störungen [%d]" <error> (NM_Network, NM_gHistory)
+String NM_Message "Letzte Meldung [%s]" <text> (NM_Network, NM_gHistory)
+DateTime NM_MessageTime "Gemeldet [%1$td.%1$tm. %1$tH:%1$tM]" <time> (NM_Network)
+
+// ---- Router (192.168.50.1)
+Group NM_router "Router" <network> (NM_Network) ["NetworkAppliance"]
+Switch NM_router_Online "Router online [%s]" <network> (NM_router, NM_gHistory, NM_gMonitored, NM_gOnline, NM_gCritical) ["Status"] { channel="network:pingdevice:router:online" }
+Number:Time NM_router_Latency "Router Latenz [%.2f ms]" <time> (NM_router, NM_gLatency, NM_gHistory) ["Measurement", "Duration"] { channel="network:pingdevice:router:latency", unit="ms" }
+DateTime NM_router_LastSeen "Router zuletzt gesehen [%1$td.%1$tm. %1$tH:%1$tM]" <time> (NM_router) ["Status", "Timestamp"] { channel="network:pingdevice:router:lastseen" }
+Switch NM_router_web_Online "Router Weboberfläche [%s]" <network> (NM_router, NM_gHistory, NM_gMonitored, NM_gServices) ["Status"] { channel="network:httpdevice:router_web:online" }
+Number NM_router_web_Status "Router Weboberfläche HTTP-Status [%d]" <network> (NM_router) ["Status"] { channel="network:httpdevice:router_web:httpStatus" }
+String NM_router_SysName "Router Name laut SNMP [%s]" <text> (NM_router) ["Status"] { channel="snmp:target:router:sysName" }
+Switch NM_router_lan_Link "Router LAN Link [%s]" <network> (NM_router, NM_gHistory, NM_gMonitored) ["Status"] { channel="snmp:target:router:lan_link" }
+Number NM_router_lan_InOctets "Router LAN Zähler ein [%d]" <none> (NM_gCounters) { channel="snmp:target:router:lan_in" }
+Number NM_router_lan_OutOctets "Router LAN Zähler aus [%d]" <none> (NM_gCounters) { channel="snmp:target:router:lan_out" }
+Number NM_router_lan_Errors "Router LAN Fehler [%d]" <error> (NM_router, NM_gHistory) ["Status"] { channel="snmp:target:router:lan_errors" }
+Number:DataTransferRate NM_router_lan_In "Router LAN ein [%.2f Mbit/s]" <returnpipe> (NM_router, NM_gHistory) ["Measurement"] { unit="Mbit/s" }
+Number:DataTransferRate NM_router_lan_Out "Router LAN aus [%.2f Mbit/s]" <flowpipe> (NM_router, NM_gHistory) ["Measurement"] { unit="Mbit/s" }
+Switch NM_router_wan_Link "Router Internet Link [%s]" <network> (NM_router, NM_gHistory, NM_gMonitored) ["Status"] { channel="snmp:target:router:wan_link" }
+Number NM_router_wan_InOctets "Router Internet Zähler ein [%d]" <none> (NM_gCounters) { channel="snmp:target:router:wan_in" }
+Number NM_router_wan_OutOctets "Router Internet Zähler aus [%d]" <none> (NM_gCounters) { channel="snmp:target:router:wan_out" }
+Number NM_router_wan_Errors "Router Internet Fehler [%d]" <error> (NM_router, NM_gHistory) ["Status"] { channel="snmp:target:router:wan_errors" }
+Number:DataTransferRate NM_router_wan_In "Router Internet ein [%.2f Mbit/s]" <returnpipe> (NM_router, NM_gHistory) ["Measurement"] { unit="Mbit/s" }
+Number:DataTransferRate NM_router_wan_Out "Router Internet aus [%.2f Mbit/s]" <flowpipe> (NM_router, NM_gHistory) ["Measurement"] { unit="Mbit/s" }
+
+// ---- NAS (192.168.50.10)
+Group NM_nas "NAS" <network> (NM_Network) ["NetworkAppliance"]
+Switch NM_nas_Online "NAS online [%s]" <network> (NM_nas, NM_gHistory, NM_gMonitored, NM_gOnline, NM_gCritical) ["Status"] { channel="network:pingdevice:nas:online" }
+Number:Time NM_nas_Latency "NAS Latenz [%.2f ms]" <time> (NM_nas, NM_gLatency, NM_gHistory) ["Measurement", "Duration"] { channel="network:pingdevice:nas:latency", unit="ms" }
+DateTime NM_nas_LastSeen "NAS zuletzt gesehen [%1$td.%1$tm. %1$tH:%1$tM]" <time> (NM_nas) ["Status", "Timestamp"] { channel="network:pingdevice:nas:lastseen" }
+Switch NM_nas_smb_Online "NAS Dateifreigabe [%s]" <network> (NM_nas, NM_gHistory, NM_gMonitored, NM_gServices) ["Status"] { channel="network:servicedevice:nas_smb:online" }
+Switch NM_nas_web_Online "NAS Weboberfläche [%s]" <network> (NM_nas, NM_gHistory, NM_gMonitored, NM_gServices) ["Status"] { channel="network:httpdevice:nas_web:online" }
+Number NM_nas_web_Status "NAS Weboberfläche HTTP-Status [%d]" <network> (NM_nas) ["Status"] { channel="network:httpdevice:nas_web:httpStatus" }
+String NM_nas_SysName "NAS Name laut SNMP [%s]" <text> (NM_nas) ["Status"] { channel="snmp:target3:nas:sysName" }
+Number NM_nas_Load5 "NAS Last 5 min [%.0f %%]" <line> (NM_nas, NM_gHistory) ["Measurement"] { channel="snmp:target3:nas:load5" }
+Number:DataAmount NM_nas_MemTotal "NAS Speicher gesamt [%.0f MiB]" <line> (NM_nas) ["Measurement"] { channel="snmp:target3:nas:memTotal", unit="MiB" }
+Number:DataAmount NM_nas_MemFree "NAS Speicher frei [%.0f MiB]" <line> (NM_nas, NM_gHistory) ["Measurement"] { channel="snmp:target3:nas:memFree", unit="MiB" }
+
+// ---- Drucker (192.168.50.20)
+Group NM_drucker "Drucker" <network> (NM_Network) ["NetworkAppliance"]
+Switch NM_drucker_Online "Drucker online [%s]" <network> (NM_drucker, NM_gHistory, NM_gMonitored, NM_gOnline) ["Status"] { channel="network:pingdevice:drucker:online" }
+Number:Time NM_drucker_Latency "Drucker Latenz [%.2f ms]" <time> (NM_drucker, NM_gLatency, NM_gHistory) ["Measurement", "Duration"] { channel="network:pingdevice:drucker:latency", unit="ms" }
+DateTime NM_drucker_LastSeen "Drucker zuletzt gesehen [%1$td.%1$tm. %1$tH:%1$tM]" <time> (NM_drucker) ["Status", "Timestamp"] { channel="network:pingdevice:drucker:lastseen" }
+Switch NM_drucker_raw_Online "Drucker Druckdienst [%s]" <network> (NM_drucker, NM_gHistory, NM_gMonitored, NM_gServices) ["Status"] { channel="network:servicedevice:drucker_raw:online" }
+
+// ---- Server (192.168.50.30)
+Group NM_server "Server" <network> (NM_Network) ["NetworkAppliance"]
+Switch NM_server_Online "Server online [%s]" <network> (NM_server, NM_gHistory, NM_gMonitored, NM_gOnline, NM_gCritical) ["Status"] { channel="network:pingdevice:server:online" }
+Number:Time NM_server_Latency "Server Latenz [%.2f ms]" <time> (NM_server, NM_gLatency, NM_gHistory) ["Measurement", "Duration"] { channel="network:pingdevice:server:latency", unit="ms" }
+DateTime NM_server_LastSeen "Server zuletzt gesehen [%1$td.%1$tm. %1$tH:%1$tM]" <time> (NM_server) ["Status", "Timestamp"] { channel="network:pingdevice:server:lastseen" }
+Switch NM_server_ssh_Online "Server SSH [%s]" <network> (NM_server, NM_gHistory, NM_gMonitored, NM_gServices) ["Status"] { channel="network:servicedevice:server_ssh:online" }
+Switch NM_server_mqtt_Online "Server MQTT [%s]" <network> (NM_server, NM_gHistory, NM_gMonitored, NM_gServices) ["Status"] { channel="network:servicedevice:server_mqtt:online" }
+Switch NM_server_health_Online "Server Health-Check [%s]" <network> (NM_server, NM_gHistory, NM_gMonitored, NM_gServices) ["Status"] { channel="network:httpdevice:server_health:online" }
+Number NM_server_health_Status "Server Health-Check HTTP-Status [%d]" <network> (NM_server) ["Status"] { channel="network:httpdevice:server_health:httpStatus" }
+Number:Time NM_server_https_CertDays "Server Zertifikat gültig [%d Tage]" <lock> (NM_server, NM_gHistory) ["Measurement", "Duration"] { channel="exec:command:tls_server_https:output"[ profile="transform:JSONPATH", function="$.days" ], unit="d" }
+
+// ---- Kamera (192.168.50.40)
+Group NM_kamera "Kamera" <network> (NM_Network) ["NetworkAppliance"]
+Switch NM_kamera_Online "Kamera online [%s]" <network> (NM_kamera, NM_gHistory, NM_gMonitored, NM_gOnline) ["Status"] { channel="network:pingdevice:kamera:online" }
+Number:Time NM_kamera_Latency "Kamera Latenz [%.2f ms]" <time> (NM_kamera, NM_gLatency, NM_gHistory) ["Measurement", "Duration"] { channel="network:pingdevice:kamera:latency", unit="ms" }
+DateTime NM_kamera_LastSeen "Kamera zuletzt gesehen [%1$td.%1$tm. %1$tH:%1$tM]" <time> (NM_kamera) ["Status", "Timestamp"] { channel="network:pingdevice:kamera:lastseen" }
+Switch NM_kamera_rtsp_Online "Kamera Videostream [%s]" <network> (NM_kamera, NM_gHistory, NM_gMonitored, NM_gServices) ["Status"] { channel="network:servicedevice:kamera_rtsp:online" }
+Number:Dimensionless NM_kamera_Loss "Kamera Paketverlust [%.1f %%]" <network> (NM_kamera, NM_gHistory) ["Measurement"] { channel="exec:command:quality_kamera:output"[ profile="transform:JSONPATH", function="$.loss" ], unit="%" }
+Number:Time NM_kamera_Jitter "Kamera Jitter [%.2f ms]" <time> (NM_kamera, NM_gHistory) ["Measurement", "Duration"] { channel="exec:command:quality_kamera:output"[ profile="transform:JSONPATH", function="$.jitter" ], unit="ms" }
+Number:Time NM_kamera_P95 "Kamera Laufzeit P95 [%.2f ms]" <time> (NM_kamera, NM_gHistory) ["Measurement", "Duration"] { channel="exec:command:quality_kamera:output"[ profile="transform:JSONPATH", function="$.p95" ], unit="ms" }
+
+// ---- Handy (192.168.50.50)
+Group NM_handy "Handy" <network> (NM_Network) ["NetworkAppliance"]
+Switch NM_handy_Online "Handy online [%s]" <network> (NM_handy, NM_gHistory, NM_gOnline) ["Status"] { channel="network:pingdevice:handy:online" }
+Number:Time NM_handy_Latency "Handy Latenz [%.2f ms]" <time> (NM_handy, NM_gLatency, NM_gHistory) ["Measurement", "Duration"] { channel="network:pingdevice:handy:latency", unit="ms" }
+DateTime NM_handy_LastSeen "Handy zuletzt gesehen [%1$td.%1$tm. %1$tH:%1$tM]" <time> (NM_handy) ["Status", "Timestamp"] { channel="network:pingdevice:handy:lastseen" }
+
+// ---- Labor-PC (192.168.50.60)
+Group NM_pc "Labor-PC" <network> (NM_Network) ["NetworkAppliance"]
+Switch NM_pc_Online "Labor-PC online [%s]" <network> (NM_pc, NM_gHistory, NM_gOnline) ["Status"] { channel="network:pingdevice:pc:online" }
+Number:Time NM_pc_Latency "Labor-PC Latenz [%.2f ms]" <time> (NM_pc, NM_gLatency, NM_gHistory) ["Measurement", "Duration"] { channel="network:pingdevice:pc:latency", unit="ms" }
+DateTime NM_pc_LastSeen "Labor-PC zuletzt gesehen [%1$td.%1$tm. %1$tH:%1$tM]" <time> (NM_pc) ["Status", "Timestamp"] { channel="network:pingdevice:pc:lastseen" }
+
+// ---- Speedtest
+Group NM_Internet "Internet" <network> (NM_Network)
+Number:DataTransferRate NM_Internet_Down "Download [%.1f Mbit/s]" <returnpipe> (NM_Internet, NM_gHistory) ["Measurement"] { channel="network:speedtest:internet:rateDown", unit="Mbit/s" }
+Number:DataTransferRate NM_Internet_Up "Upload [%.1f Mbit/s]" <flowpipe> (NM_Internet, NM_gHistory) ["Measurement"] { channel="network:speedtest:internet:rateUp", unit="Mbit/s" }
+Switch NM_Internet_Running "Test läuft [%s]" <switch> (NM_Internet) ["Status"] { channel="network:speedtest:internet:isRunning" }
+DateTime NM_Internet_TestEnd "Letzter Test [%1$td.%1$tm. %1$tH:%1$tM]" <time> (NM_Internet) ["Status", "Timestamp"] { channel="network:speedtest:internet:testEnd" }
+
+// ---- openHAB-Rechner
+Group NM_openHAB "openHAB-Rechner" <computer> (NM_Network) ["Computer"]
+Number:Dimensionless NM_openHAB_CPU "CPU-Last [%.1f %%]" <line> (NM_openHAB, NM_gHistory) ["Measurement"] { channel="systeminfo:computer:openhab:cpu#load", unit="%" }
+Number:Dimensionless NM_openHAB_Memory "Speicher belegt [%.1f %%]" <line> (NM_openHAB, NM_gHistory) ["Measurement"] { channel="systeminfo:computer:openhab:memory#usedPercent", unit="%" }
+Number:Dimensionless NM_openHAB_Heap "Java-Heap belegt [%.1f %%]" <line> (NM_openHAB, NM_gHistory) ["Measurement"] { channel="systeminfo:computer:openhab:memory#usedHeapPercent", unit="%" }
+Number:Time NM_openHAB_Uptime "Laufzeit [%.0f h]" <time> (NM_openHAB) ["Measurement", "Duration"] { channel="systeminfo:computer:openhab:cpu#uptime", unit="h" }

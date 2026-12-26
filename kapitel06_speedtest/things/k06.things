@@ -1,0 +1,9 @@
+// Im echten Netz: url="https://<Server Ihres Anbieters>/", refreshInterval mindestens 60
+Thing network:speedtest:k06 "Internet – Speedtest" @ "Labor" [
+    url="http://203.0.113.10/",
+    fileName="10M.iso",
+    uploadSize=1000000,
+    initialDelay=2,
+    refreshInterval=10,
+    maxTimeout=3
+]

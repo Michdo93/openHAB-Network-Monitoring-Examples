@@ -1,0 +1,19 @@
+import java.time.Duration
+
+val long KARENZ = 60    // Sekunden, im Alltag eher 600
+
+rule "Anwesenheit aus dem Netzwerk"
+when
+    Item K05_Handy_Online changed to ON or
+    Time cron "0/15 * * * * ?"
+then
+    if (K05_Handy_Online.state == ON) {
+        if (K05_Anwesend.state != ON) K05_Anwesend.postUpdate(ON)
+    } else if (K05_Anwesend.state == ON && K05_Handy_Gesehen.state instanceof DateTimeType) {
+        val gesehen = (K05_Handy_Gesehen.state as DateTimeType).instant
+        if (Duration.between(gesehen, now.toInstant).seconds > KARENZ) {
+            logInfo("k05", "Handy seit mehr als {} s weg", KARENZ)
+            K05_Anwesend.postUpdate(OFF)
+        }
+    }
+end

@@ -1,0 +1,11 @@
+Switch  K21_Internet      "Internet [%s]"               <network>   { channel="network:pingdevice:k21_internet:online" }
+Switch  K21_Router        "Router im LAN [%s]"          <network>   { channel="network:pingdevice:router:online" }
+Switch  K21_Steckdose     "Steckdose des Modems"        <poweroutlet>
+Number  K21_Versuche      "Neustarts heute [%d]"        <error>
+
+Switch  K21_Wartung       "Wartungsmodus"               <settings>  { expire="4h,state=OFF" }
+String  K21_Eingang       "Meldung [%s]"                <text>
+String  K21_Zustellung    "Zugestellt [%s]"             <text>
+
+String  K21_Fremde_JSON   "Rohdaten [%s]"               <text>      { channel="exec:command:k21_fremde:output" }
+Number  K21_Fremde        "Unbekannte Geräte [%d]"      <error>
