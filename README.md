@@ -9,8 +9,9 @@ du Geräte ausfallen lassen kannst, ohne ein Kabel zu ziehen.
 - openHAB 5 (getestet mit 5.3.0) auf Linux
 - Add-ons: Network, SNMP, Systeminfo, Exec, rrd4j, JSONPath-Transformation, Metrics,
   dazu JavaScript Scripting oder Python Scripting, wenn du die Regeln nicht in Rules DSL nutzt
-- Für das Labor: `python3 iproute2 iputils-ping iputils-arping snmp snmpd openssh-server openssl`
-- Für Kapitel 10 und ab Kapitel 16: [`openhab-netmon`](https://github.com/Michdo93/openhab-netmon)
+- Für das Labor: `python3-venv iproute2 iputils-ping iputils-arping snmp snmpd openssh-server openssl nmap`
+- Für Kapitel 10 und ab Kapitel 16: [`openhab-netmon`](https://pypi.org/project/openhab-netmon/)
+  (Installation in Kapitel 3 und im README des Pakets)
 
 ## Schnellstart
 
